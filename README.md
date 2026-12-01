@@ -42,7 +42,8 @@
 git clone https://github.com/q454828722/a-share-quant-lab.git
 cd a-share-quant-lab
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev]"            # 只用纯 Python 账户
+pip install -e ".[dev,hikyuu]"     # 可选：再装上 Hikyuu 账户，用来互相对照
 ```
 
 不用准备任何数据，直接跑一遍完整流程：
@@ -193,7 +194,7 @@ python -m cli.main strategies
 - 仓库不含行情数据、因子数据和任何实盘策略。
 - ETF 目前只有日线：盘中的 ETF 订单按当日开盘价成交，这是一个偏保守但滞后的假设。
 - 成交模拟是“在 K 线上按规则成交”，不是逐笔撮合，无法反映盘口冲击。
-- 只在 macOS / Linux、Python 3.12 上验证过。`HikyuuBroker` 需要能安装 Hikyuu 的环境；只用 `ReferenceBroker` 时不会导入它。
+- 只在 macOS / Linux、Python 3.12 上验证过。Hikyuu 是可选依赖：只用 `ReferenceBroker` 时不会导入它，没装时相关测试自动跳过。
 - 有 9 个冒烟测试需要真实数据，没有数据时自动跳过。
 
 ## 📄 许可证

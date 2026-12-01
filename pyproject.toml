@@ -11,7 +11,6 @@ license = { text = "MIT" }
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "duckdb==1.4.5",
-  "hikyuu==2.8.1",
   "numpy>=2.0,<3",
   "pandas>=2.3,<3",
   "pyarrow>=21,<22",
@@ -22,6 +21,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.4,<9", "pytest-cov>=6,<7", "mypy>=1.17,<2", "ruff>=0.12,<1", "types-PyYAML>=6,<7"]
+# Optional second account implementation (pure-stock), used to cross-check the reference account.
+hikyuu = ["hikyuu==2.8.1"]
 
 [project.scripts]
 backtest = "cli.main:app"

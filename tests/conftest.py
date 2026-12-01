@@ -41,3 +41,13 @@ def _default_strategy_is_a_snapshot_stub(monkeypatch: pytest.MonkeyPatch) -> Non
         return real_create(name, params, options)
 
     monkeypatch.setattr(strategies, "create", create)
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_call(item: pytest.Item) -> Any:
+    """Tests that need the Hikyuu account are skipped where Hikyuu cannot be loaded."""
+    from adapters.hikyuu.runtime import HikyuuUnavailableError
+
+    outcome = yield
+    if outcome.excinfo is not None and issubclass(outcome.excinfo[0], HikyuuUnavailableError):
+        outcome.force_exception(pytest.skip.Exception("Hikyuu is not available in this environment"))
