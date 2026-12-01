@@ -1,0 +1,46 @@
+{
+  "adapter": "hikyuu",
+  "capabilities": {
+    "corporate_actions": {
+      "evidence": "corporate action symbols present: StockWeight",
+      "supported": true
+    },
+    "import": {
+      "evidence": "imported from .venv/lib/python3.12/site-packages/hikyuu/__init__.py",
+      "supported": true
+    },
+    "kdata_dataframe_roundtrip": {
+      "evidence": "DataFrame -> Hikyuu temporary driver -> KData -> DataFrame preserved timestamp and OHLC",
+      "supported": true
+    },
+    "kdata_timestamp_ohlc_roundtrip": {
+      "evidence": "DataFrame -> Hikyuu temporary driver -> KData -> DataFrame preserved timestamp and OHLC",
+      "supported": true
+    },
+    "multi_security": {
+      "evidence": "multi-security symbols present: Block, StockManager, get_stock",
+      "supported": true
+    },
+    "t_plus_one": {
+      "evidence": "T+1 symbols present: TC_FixedA, TradeManager",
+      "supported": true
+    },
+    "trade_manager_buy_sell_account_cost": {
+      "evidence": "TradeManager buy changed cash/position and recorded authoritative commission",
+      "supported": true
+    },
+    "version": {
+      "evidence": "2.8.1",
+      "supported": true
+    }
+  },
+  "critical_capabilities": [
+    "import",
+    "version",
+    "kdata_dataframe_roundtrip",
+    "kdata_timestamp_ohlc_roundtrip",
+    "trade_manager_buy_sell_account_cost"
+  ],
+  "hikyuu_version": "2.8.1",
+  "implementation_route": "in_memory_hikyuu"
+}

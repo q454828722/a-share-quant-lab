@@ -1,0 +1,9 @@
+# Instrument rule table: which listed funds are not plain stocks.
+# Key: security code with exchange suffix.  Value: a member of contracts.models.AssetClass.
+# Anything not listed here follows the stock rules (T+1, stamp duty, 10%/20% limits...).
+# The table is not part of config_id / runtime_config_id.
+instruments:
+  511010.SH: BOND_ETF          # 5-year government bond ETF
+  511260.SH: BOND_ETF          # 10-year government bond ETF
+  518880.SH: COMMODITY_ETF     # gold ETF
+  513100.SH: CROSS_BORDER_ETF  # Nasdaq-100 ETF

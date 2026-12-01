@@ -1,0 +1,36 @@
+# Template for running the example strategy on your own Parquet data through the
+# DuckDB adapter.  The file layout the adapter expects is described in
+# docs/data-contract.md.  Replace the paths; nothing here points at real data.
+name: example_momentum
+start: 2020-01-02
+end: 2024-12-31
+initial_cash: 1000000
+frequency: 15m
+benchmark: 000905.SH
+
+strategy:
+  name: example_momentum
+  options:
+    lookback_sessions: 120
+    skip_sessions: 20
+
+params:
+  target_count: 20
+  minimum_valid_targets: 10
+  max_single_weight: 0.07
+  cash_buffer_ratio: 0.03
+  rebalance_frequency: monthly
+  rebalance_time: "10:00"
+  risk_mode: none
+  daily_risk_control: false
+  commission_rate: 0.0002
+  min_commission: 5.0
+  slippage_rate: 0.001
+  dividend_withholding_rate: 0.2
+
+runtime:
+  broker: reference
+  data_root: data
+  factor_run: data/factor_runs/latest
+  minute_directory: data/股票数据/行情数据/stock_15min
+  benchmark_path: data/benchmark_csi500.parquet
